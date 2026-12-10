@@ -1,15 +1,26 @@
-RIFFLY - COMO TESTAR
+TAB FILES - COMO EXECUTAR E TESTAR
 
-1. Extraia a pasta inteira.
-2. Execute INICIAR_RIFFLY.bat.
-3. O script testa o servidor antes de abrir o navegador.
-4. O endereco usado sera http://127.0.0.1:8000/index.html.
-5. NAO abra os HTML por duplo clique.
-6. Mantenha a janela Riffly Server aberta.
+EXECUTAR (Windows)
+1. Instale Node.js 18+ e PostgreSQL. Deixe o PostgreSQL ligado.
+2. De duplo clique em INICIAR_TAB_FILES.bat.
+   - Na primeira vez ele cria src\backend\.env: informe a senha do PostgreSQL em DB_PASSWORD, salve e execute de novo.
+   - Ele instala as dependencias, compila a interface React, inicia a API e abre http://localhost:3000/
+3. Mantenha a janela "Tab Files" aberta. O banco e as tabelas sao criados/atualizados automaticamente.
 
-Se o servidor nao iniciar, a janela Riffly Server mostrara o erro real do Python (por exemplo, porta 8000 ocupada).
+EXECUTAR (qualquer sistema)
+   cd src/backend  && npm install
+   cd ../frontend  && npm install && npm run build
+   cd ../backend   && npm start         -> http://localhost:3000/
 
+DESENVOLVIMENTO DA INTERFACE (recarrega ao salvar)
+   cd src/backend  && npm start          (API na porta 3000)
+   cd src/frontend && npm run dev        -> http://localhost:5173/
 
-Atualizações desta versão:
-- Após editar uma música, o sistema retorna automaticamente para a tela de detalhes da música.
-- O filtro de afinação apresenta as afinações Standard, Drop D, Drop C, D Standard, Drop B e DADGAD, além de outras afinações presentes nas músicas cadastradas.
+TESTES
+   npm install                    (na raiz, uma vez, para o Playwright)
+   npx playwright install chromium (uma vez)
+   npm test                       -> 26 testes (backend + frontend) + verificacao do nome "Tab Files"
+   npm run test:e2e               -> jornada completa no navegador (usa banco tab_files_e2e e um iTunes simulado)
+   npm run evidencias             -> igual ao anterior e regrava os prints em docs/evidencias/etapa-08/
+
+A busca de musicas (iTunes) e as capas dos albuns precisam de internet.

@@ -1,0 +1,18 @@
+{
+  "name": "tab-files",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tab Files — organize repertório, afinações e fontes de tablatura (projeto integrador)",
+  "scripts": {
+    "instalar": "npm --prefix src/backend install && npm --prefix src/frontend install",
+    "build": "npm --prefix src/frontend run build",
+    "start": "npm --prefix src/backend start",
+    "test": "npm --prefix src/backend test && npm --prefix src/frontend test && node tests/verificar-nome.js",
+    "test:e2e": "node tests/e2e/executar.js",
+    "evidencias": "node tests/e2e/executar.js --evidencias",
+    "verificar-nome": "node tests/verificar-nome.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
