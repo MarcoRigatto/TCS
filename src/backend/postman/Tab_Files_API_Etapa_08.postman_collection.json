@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Tab Files API - Etapa 08 (PostgreSQL + iTunes)",
+    "description": "Coleção de testes da API Tab Files: CRUD de músicas (afinação personalizada, capa e múltiplas fontes) e busca no catálogo iTunes. Execute 'Criar música' antes de consultar, atualizar e excluir.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Saúde da API e do banco",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Listar músicas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/musicas"
+      }
+    },
+    {
+      "name": "Criar música (afinação personalizada, capa e 2 fontes)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/musicas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Everlong\",\n  \"artista\": \"Foo Fighters\",\n  \"album\": \"The Colour and the Shape\",\n  \"genero\": \"Rock\",\n  \"instrumento\": \"Guitarra\",\n  \"dificuldade\": \"Intermediária\",\n  \"status\": \"Aprendendo\",\n  \"afinacao\": \"Drop D\",\n  \"afinacaoNotas\": [\n    \"D2\",\n    \"A2\",\n    \"D3\",\n    \"G3\",\n    \"B3\",\n    \"E4\"\n  ],\n  \"tags\": [\n    \"Rock\",\n    \"Riff\"\n  ],\n  \"artworkUrl\": \"https://is1-ssl.mzstatic.com/image/thumb/exemplo/600x600bb.jpg\",\n  \"fontes\": [\n    {\n      \"tipo\": \"Songsterr\",\n      \"nome\": \"Versão original\",\n      \"url\": \"https://www.songsterr.com/\"\n    },\n    {\n      \"tipo\": \"YouTube\",\n      \"url\": \"https://www.youtube.com/\"\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('id', pm.response.json().dados.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar música por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/musicas/{{id}}"
+      }
+    },
+    {
+      "name": "Atualizar música (PUT parcial)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/musicas/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Dominada\",\n  \"afinacao\": \"Personalizada\",\n  \"afinacaoNotas\": [\n    \"D2\",\n    \"A2\",\n    \"D3\",\n    \"G3\",\n    \"B3\",\n    \"D4\"\n  ],\n  \"fontes\": [\n    {\n      \"tipo\": \"PDF\",\n      \"url\": \"https://exemplo.com/everlong.pdf\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Excluir música",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/musicas/{{id}}"
+      }
+    },
+    {
+      "name": "Erro 400 - fonte com link inválido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/musicas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"X\",\n  \"artista\": \"Y\",\n  \"fontes\": [\n    {\n      \"tipo\": \"PDF\",\n      \"url\": \"nao-e-url\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Erro 400 - afinação com nota inválida",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/musicas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"X\",\n  \"artista\": \"Y\",\n  \"afinacaoNotas\": [\n    \"E2\",\n    \"A2\",\n    \"D3\",\n    \"Z9\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Erro 404 - música inexistente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/musicas/999999"
+      }
+    },
+    {
+      "name": "Catálogo iTunes - busca inteligente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogo/busca?termo=system of a down chop suey&limite=8"
+      }
+    },
+    {
+      "name": "Erro 400 - termo de busca curto demais",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogo/busca?termo=a"
+      }
+    }
+  ]
+}

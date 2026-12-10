@@ -1,0 +1,19 @@
+{
+  "name": "tab-files-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interface React do Tab Files (Etapa 08)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev",
+    "test": "node --test ../../tests/frontend/afinacoes.test.mjs ../../tests/frontend/logica.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}
